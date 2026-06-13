@@ -39,6 +39,7 @@ The dataset contains observations of weather metrics for each day from 2008 to 2
 **Installation & Setup**
 
 •	Begin by setting up your environment and installing the required dependencies. 
+
 •	Import the core data science and machine learning libraries: 
 
 
@@ -54,8 +55,10 @@ Predicting tomorrow's weather requires strict validation of the feature space. T
 
 **Features to Exclude**
 
-•	**RainToday**: High correlation, but can cause over-reliance. 
+•	**RainToday**: High correlation, but can cause over-reliance.
+
 •	**Evaporation / Sunshine**: Often missing or lagging in real-time reporting loops.
+
 •	**Late-day metrics**: Features recorded at 3 PM are inefficient if the deployment goal is a morning forecast system.
 
 **Geographic and Seasonal Engineering**
@@ -82,7 +85,9 @@ We split the data into training and validation sets. Because rain events can be 
 **Automated Preprocessing**
 
 The pipeline automatically splits features by data type to apply specialized transformers:
+
 •	**Numerical Features:** Scaled using StandardScaler to normalize ranges.
+
 •	**Categorical Features:** Encoded using OneHotEncoder to handle regional and seasonal labels
 
 **Model Training & Optimization**
@@ -98,10 +103,11 @@ After scoring the model on unseen test data, we extract and plot feature importa
 **Iterative Next Steps**
 
 A single model architecture is rarely the final stop. Future iterations of this project can expand performance by:
-•	Testing alternative algorithms like gradient boosting (XGBoost, LightGBM).
-•	Re-introducing missing data through iterative or KNN imputation instead of dropping rows.
-•	Utilizing dimensional reduction techniques (PCA) on highly correlated pressure and temperature features.
-•	Implementing unsupervised clustering to auto-group microclimates, feeding those cluster IDs directly back into the parameter search grid. 
 
-| RainToday     | If there was at least 1mm of rain today               | Yes/No          | object |
-| RainTomorrow  | If there is at least 1mm of rain tomorrow             | Yes/No          | object |
+•	Testing alternative algorithms like gradient boosting (XGBoost, LightGBM).
+
+•	Re-introducing missing data through iterative or KNN imputation instead of dropping rows.
+
+•	Utilizing dimensional reduction techniques (PCA) on highly correlated pressure and temperature features.
+
+•	Implementing unsupervised clustering to auto-group microclimates, feeding those cluster IDs directly back into the parameter search grid. 
